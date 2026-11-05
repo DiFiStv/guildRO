@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Легкий старт - Гайды SUPER</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../guide.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body class="guide-page">
+    <div class="container">
+        <!-- Навигация -->
+        <div class="nav-bar">
+            <a href="../gmain.html" class="home-btn">📚 Назад к гайдам</a>
+            <span class="page-title">📚 Гайды</span>
+            <a href="daily.html" class="switch-btn">⚔️ Этап 2 →</a>
+        </div>
+
+        <!-- Контент -->
+        <div class="guide-content">
+
+            <!-- Заголовок -->
+            <h1>📍 1-й этап: Легкий старт. От 0 до 50.</h1>
+
+            <!-- Вступление -->
+            <h2>📖 Вступление</h2>
+            <p>
+                Первое, что следует знать новичку — в игре <strong>невозможно испортить своего персонажа</strong>.
+                Статы: <strong>STR, AGI, VIT, INT, DEX, LUK</strong> и навыки можно сбросить, использовав 
+                <strong>«Магический камень»</strong> или <strong>«Нейтрализатор»</strong>.
+            </p>
+
+            <!-- Сброс статов -->
+            <h2>📊 Как сбросить статы и навыки</h2>
+            <p>
+                Чтобы сбросить статы, нажмите на свою <strong>аватарку</strong> в левом верхнем углу экрана.
+                Перейдите во вкладку <strong>«Добав.»</strong> и нажмите соответствующую кнопку сброса.
+            </p>
+            <p>
+                В начале игры вам дадут несколько предметов для сброса атрибутов, чтобы посмотреть где можно добыть данный предмет,
+                нажмите на <strong>«Получить>>»</strong> возле наименования предмета.
+            </p>
+            <div class="guide-items">
+                <div class="guide-item">
+                    <img src="../img/statclr.png" alt="Сброс статов" onerror="this.style.display='none'">
+                    <div class="item-name">Сброс статов</div>
+                    <div class="item-desc">Вкладка «Добав.» → кнопка сброса</div>
+                </div>
+                <div class="guide-item">
+                    <img src="../img/magstone.png" alt="Магический камень" onerror="this.style.display='none'">
+                    <div class="item-name">Магический камень</div>
+                    <div class="item-desc">Сбрасывает распределённые статы</div>
+                </div>
+                <div class="guide-item">
+                    <img src="../img/prntby.png" alt="Магазин кристаллов" onerror="this.style.display='none'">
+                    <div class="item-name">Магазин кристаллов</div>
+                    <div class="item-desc">Находится в Пронтере</div>
+                </div>
+            </div>
+
+            <p>
+                <strong>Нейтрализатор</strong> — волшебная палочка, которая сбрасывает все способности персонажа.
+                Приобрести можно там же — в <strong>Магазине кристаллов</strong> в Пронтере.
+            </p>
+
+            <p>
+                💡 <strong>Важно:</strong> В процессе игры вы сможете сменить класс персонажа и иметь несколько
+                разных сборок на одном герое. <strong>Не советуем создавать несколько персонажей на одном аккаунте</strong>
+                — долго не думайте при выборе класса, действуйте по зову сердца!
+            </p>
+
+            <!-- Выбор класса -->
+            <h2>🎯 Выбор класса</h2>
+            <p>
+                При достижении 10-го уровня вам необходимо выбрать профессию.
+                Если вы нажмёте на NPC в храме Излюда — выйти из выбора профессии уже не получится.
+                Но как мы уже обсудили — выбирайте по душе!
+            </p>
+
+            <button class="collapse-btn" onclick="toggleClasses()">📖 Помощь в выборе класса ▼</button>
+            <div class="collapse-content" id="classHelp">
+                <div class="class-grid">
+                    <div class="class-item">
+                        <div class="class-name">⚔️ Мечник</div>
+                        <div class="class-desc">
+                            <strong>Рыцарь</strong> — внушительный урон + выживаемость.<br>
+                            <strong>Паладин</strong> — огромная выживаемость, почти неубиваем в PvP.
+                        </div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-name">🔮 Маг</div>
+                        <div class="class-desc">
+                            <strong>Маг</strong> — разносортные стихийные способности.<br>
+                            <strong>Профессор</strong> — накладывает стихийные бонусы на союзников.
+                        </div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-name">🙏 Послушник</div>
+                        <div class="class-desc">
+                            <strong>Верховный Жрец</strong> — может быть танком, ДД и саппортом.<br>
+                            <strong>Монах</strong> — огромный урон по боссам.
+                        </div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-name">🏹 Лучник</div>
+                        <div class="class-desc">
+                            Самый популярный выбор. Прост в прокачке, огромный ДПС.<br>
+                            Может стать <strong>Бардом</strong> или <strong>Танцовщицей</strong> (в зависимости от пола).
+                        </div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-name">🗡️ Вор</div>
+                        <div class="class-desc">
+                            <strong>Разбойник</strong> — управляется с луком.<br>
+                            <strong>Ассасин</strong> — катары или кинжалы, силён в PvE и PvP.
+                        </div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-name">💰 Торговец</div>
+                        <div class="class-desc">
+                            <strong>Создатель</strong> и <strong>Кузнец</strong> — полезны в PvE и PvP.
+                            Могут создавать экипировку и полезные ресурсы.
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; color: #aaa;">
+                    Все классы имеют примерно равные условия. Каждый может быть эффективен во всех направлениях игры.
+                    <strong>Смело выбирайте любой класс по душе!</strong>
+                </p>
+            </div>
+
+            <!-- Прокачка -->
+            <h2>⚡ Прокачка 1–50</h2>
+            <ol class="guide-steps">
+                <li>
+                    <strong>1–10 уровень:</strong> Кликаем по квестовым подсказкам.
+                    На этом этапе <strong>не качайте статы и скиллы</strong> — они не нужны.
+                    Цель — быстрее получить уровень.
+                </li>
+                <li>
+                    <strong>10 уровень:</strong> Выбираем профессию в храме Излюда.
+                    Помните — выбор по душе, всё можно исправить позже.
+                </li>
+                <li>
+                    <strong>10–21 уровень:</strong> Продолжаем выполнять все доступные квесты.
+                    Примерно за <strong>1 час</strong> игры достигнете 21-го уровня.
+                </li>
+                <li>
+                    <strong>21 уровень:</strong> Открывается <strong>Доска с заданиями</strong> —
+                    основной источник ежедневного опыта. Выполните все 6 заданий и достигните 23-го уровня.
+                </li>
+                <li>
+                    <strong>23 уровень:</strong> Можно вступить в гильдию.
+                    Внимательно выбирайте гильдию — первое вступление записывается в
+                    <strong>«Справочник академии»</strong>.
+                    В гильдии вы будете получать значки <strong>«Вклад гильдии»</strong> за заказы и активности.
+                    За них можно повысить силу героя во вкладке <strong>«Благословение гильдии»</strong>
+                    или купить золотой PvP-шмот.
+                </li>
+                <li>
+                    <strong>23–50 уровень:</strong> Продолжайте выполнять все доступные квесты.
+                    Откроются <strong>7-дневные квесты</strong> — выполняйте их ежедневно.
+                    После выполнения всех 7-дневных и сопутствующих квестов вы достигнете 50-го уровня.
+                </li>
+            </ol>
+
+            <div class="guide-note">
+                <strong>💎 Совет:</strong> Приобретите <strong>стартовый пакет за ~100 рублей</strong> —
+                поддержите разработчиков. Помимо бонусов, вам откроется <strong>3-дневный квест</strong>
+                с полезными предметами.
+            </div>
+
+            <!-- Видео -->
+            <h2>🎥 Видео примеры</h2>
+            <p>Как достичь 50-го уровня за 7 дней:</p>
+            <div class="video-links">
+                <a href="https://youtu.be/-wfn8uYfCOk?si=DqB-ArjRExJcEn8P" target="_blank" class="video-link">
+                    <span class="video-icon">▶️</span>
+                    <span>YouTube</span>
+                </a>
+            </div>
+
+            <p style="margin-top: 30px; color: #888; text-align: center;">
+                Готов двигаться дальше? Переходи к следующему этапу —
+                <strong style="color: #ffd700;">«Ежедневные активности»</strong>!
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Подключаем общий скрипт с лайтбоксом -->
+    <script src="../guide.js"></script>
+    
+    <!-- Твой локальный скрипт для классов -->
+    <script>
+        function toggleClasses() {
+            const content = document.getElementById('classHelp');
+            const btn = document.querySelector('.collapse-btn');
+            content.classList.toggle('show');
+            btn.textContent = content.classList.contains('show') 
+                ? '📖 Помощь в выборе класса ▲' 
+                : '📖 Помощь в выборе класса ▼';
+        }
+    </script>
+</body>
+</html>

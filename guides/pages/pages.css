@@ -1,0 +1,250 @@
+/* ===== ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ СТРАНИЦ ГАЙДОВ ===== */
+
+/* Карточки предметов */
+.guide-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+    justify-content: center;
+}
+
+.guide-item {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    width: 120px;
+    transition: transform 0.2s;
+}
+
+.guide-item:hover {
+    transform: translateY(-3px);
+    border-color: #ffd700;
+}
+
+.guide-item img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    cursor: zoom-in; /* Курсор-лупа */
+    transition: transform 0.2s;
+}
+
+.guide-item img:hover {
+    transform: scale(1.1);
+}
+
+.guide-item .item-name {
+    font-weight: bold;
+    color: #ffd700;
+    font-size: 14px;
+}
+
+.item-name {
+    font-weight: bold;
+    font-size: 13px;
+    color: #ffd700;
+    margin-top: 5px;
+}
+
+.item-desc {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 2px;
+}
+
+.guide-steps li {
+    counter-increment: step;
+    padding: 12px 20px 12px 55px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 3px solid #ffd700;
+}
+
+.guide-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffd700;
+    color: #1a1a2e;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.guide-steps li strong {
+    color: #ffd700;
+}
+
+/* Кнопка раскрытия (выбор класса) */
+.collapse-btn {
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    margin: 10px 0;
+}
+
+.collapse-btn:hover {
+    background: rgba(255, 215, 0, 0.25);
+    border-color: #ffd700;
+}
+
+.collapse-content {
+    display: none;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    margin-top: 10px;
+    border: 1px solid #444;
+}
+
+.collapse-content.show {
+    display: block;
+}
+
+/* Сетка классов */
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.class-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #444;
+}
+
+.class-item .class-name {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.class-item .class-desc {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Видео-ссылки */
+.video-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.video-link {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 12px 24px;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.video-link:hover {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.video-link .video-icon {
+    font-size: 24px;
+}
+
+/* ===== ЛАЙТБОКС (ПОЛНЫЙ ЭКРАН) ===== */
+#lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#lightbox.show {
+    display: flex;
+    opacity: 1;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    border: 2px solid #ffd700;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .guide-items {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Две колонки на телефоне */
+        gap: 10px;
+    }
+    
+    .guide-item {
+        width: 100%; /* Карточки растянутся на ширину колонки */
+        padding: 8px;
+    }
+    
+    .guide-item img {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .class-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .guide-steps li {
+        padding: 12px 12px 12px 48px;
+        font-size: 14px;
+    }
+    
+    .guide-steps li::before {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+        left: 8px;
+    }
+    
+    .video-links {
+        flex-direction: column;
+    }
+    
+    .video-link {
+        justify-content: center;
+    }
+}
