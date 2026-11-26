@@ -17,7 +17,7 @@
         </div>
 
         <h1>Калькулятор урона</h1>
-        <p class="subtitle">Введите свои характеристики и настройте параметры цели</p>
+        <p class="subtitle">Точный расчёт физического урона по формулам игры</p>
 
         <div class="dmg-layout">
             <!-- ЛЕВАЯ КОЛОНКА: Персонаж -->
@@ -33,6 +33,7 @@
                         <option value="sword_1h">Одноручный меч</option>
                         <option value="sword_2h">Двуручный меч</option>
                         <option value="spear_2h">Двуручное копьё</option>
+                        <option value="spear_1h">Одноручное копьё</option>
                         <option value="axe_1h">Одноручный топор</option>
                         <option value="axe_2h">Двуручный топор</option>
                         <option value="mace">Булава</option>
@@ -48,43 +49,53 @@
                 </div>
 
                 <div class="dmg-field">
-                    <label for="atk">Ф.АТК (Atk)</label>
-                    <input id="atk" type="number" min="0" step="1" value="0">
+                    <label for="atk">Ф.АТК (P.ATK)</label>
+                    <input id="atk" type="number" min="0" step="1" value="70000">
                 </div>
 
                 <div class="dmg-field">
-                    <label for="penetration">Ф.Пробой (%)</label>
-                    <input id="penetration" type="number" step="0.1" value="0">
+                    <label for="ppen">Ф.Пробой (Total Final P.PEN %)</label>
+                    <input id="ppen" type="number" step="0.1" value="0">
                 </div>
 
                 <div class="dmg-field">
-                    <label for="finalPdmgBonus">Финальный бонус физ. урона (%)</label>
+                    <label for="finalPdmgBonus">Фин. бонус физ. урона (Final P.DMG Bonus %)</label>
                     <input id="finalPdmgBonus" type="number" step="0.1" value="0">
                 </div>
 
                 <div class="dmg-field">
-                    <label for="critBonus">Урон крита (%)</label>
-                    <input id="critBonus" type="number" step="0.1" value="200">
+                    <label for="elementalCounter">Элементальный счётчик (Elemental Counter %)</label>
+                    <input id="elementalCounter" type="number" step="0.1" value="100">
                 </div>
 
                 <div class="dmg-field">
-                    <label for="raceBonus">Урон по расе (%)</label>
+                    <label for="elementEnhance">Усиление элемента (Element Enhance %)</label>
+                    <input id="elementEnhance" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="attributeDmg">Бонус урона по элементу (Bonus DMG to Element %)</label>
+                    <input id="attributeDmg" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="passiveBonus">Пассивные навыки (Passive Skills %)</label>
+                    <input id="passiveBonus" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="raceBonus">Урон по расе (Race Counter %)</label>
                     <input id="raceBonus" type="number" step="0.1" value="0">
                 </div>
 
                 <div class="dmg-field">
-                    <label for="sizeBonus">Урон по размеру (%)</label>
+                    <label for="sizeBonus">Урон по размеру (Size Counter %)</label>
                     <input id="sizeBonus" type="number" step="0.1" value="0">
                 </div>
 
                 <div class="dmg-field">
-                    <label for="elementBonus">Бонус урона по элементу (%)</label>
-                    <input id="elementBonus" type="number" step="0.1" value="0">
-                </div>
-
-                <div class="dmg-field">
-                    <label for="passiveBonus">Пассивные навыки (%)</label>
-                    <input id="passiveBonus" type="number" step="0.1" value="0">
+                    <label for="critBonus">Урон крита (Crit DMG Bonus %)</label>
+                    <input id="critBonus" type="number" step="0.1" value="200">
                 </div>
 
                 <div class="dmg-checkbox">
@@ -114,18 +125,44 @@
                 </div>
 
                 <div class="dmg-field">
-                    <label for="targetDef">Ф.Защита цели (%)</label>
+                    <label for="targetDef">Ф.Защита цели (Target's Final P.DEF %)</label>
                     <input id="targetDef" type="number" step="0.1" value="0">
                 </div>
 
                 <div class="dmg-field">
-                    <label for="targetCritRed">Снижение критического урона цели (%)</label>
+                    <label for="targetFinalPdmgRed">Фин. снижение физ. урона цели (Target's Final P.DMG Reduction %)</label>
+                    <input id="targetFinalPdmgRed" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="targetElementRed">Снижение урона по элементу цели (Target's Element Reduction %)</label>
+                    <input id="targetElementRed" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="targetRaceRed">Снижение урона по расе цели (Target's Race Reduction %)</label>
+                    <input id="targetRaceRed" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="targetSizeRed">Снижение урона по размеру цели (Target's Size Reduction %)</label>
+                    <input id="targetSizeRed" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="targetCritRed">Снижение крит. урона цели (Target's Crit DMG Reduction %)</label>
                     <input id="targetCritRed" type="number" step="0.1" value="0">
                 </div>
 
                 <div class="dmg-field">
+                    <label for="targetFinalDmgRed">Фин. снижение общего урона цели (Target's Final DMG Reduction %)</label>
+                    <input id="targetFinalDmgRed" type="number" step="0.1" value="0">
+                </div>
+
+                <!-- Ползунок оставим для быстрой проверки общего снижения, он будет вычитаться из Final DMG Reduction -->
+                <div class="dmg-field">
                     <label for="targetReduction">
-                        Общее снижение урона: <span id="targetReductionValue">0.0</span>%
+                        Быстрое общее снижение урона: <span id="targetReductionValue">0.0</span>%
                     </label>
                     <input id="targetReduction" type="range" min="0" max="100" step="0.2" value="0">
                 </div>
@@ -139,10 +176,6 @@
                         <div class="dmg-result-label">Крит урон</div>
                         <div class="dmg-result-value crit" id="critDamage">0</div>
                     </div>
-                </div>
-
-                <div class="dmg-note" id="pvpNote" style="display:none;">
-                    Учитывается PVP-модификатор урона.
                 </div>
             </div>
         </div>

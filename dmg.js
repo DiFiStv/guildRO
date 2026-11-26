@@ -4,26 +4,32 @@
     const els = {
         weaponType: $('weaponType'),
         atk: $('atk'),
-        penetration: $('penetration'),
+        ppen: $('ppen'),
         finalPdmgBonus: $('finalPdmgBonus'),
-        critBonus: $('critBonus'),
+        elementalCounter: $('elementalCounter'),
+        elementEnhance: $('elementEnhance'),
+        attributeDmg: $('attributeDmg'),
+        passiveBonus: $('passiveBonus'),
         raceBonus: $('raceBonus'),
         sizeBonus: $('sizeBonus'),
-        elementBonus: $('elementBonus'),
-        passiveBonus: $('passiveBonus'),
+        critBonus: $('critBonus'),
         pvpToggle: $('pvpToggle'),
         pvpField: $('pvpField'),
         pvpDmgBonus: $('pvpDmgBonus'),
         
         targetSize: $('targetSize'),
         targetDef: $('targetDef'),
+        targetFinalPdmgRed: $('targetFinalPdmgRed'),
+        targetElementRed: $('targetElementRed'),
+        targetRaceRed: $('targetRaceRed'),
+        targetSizeRed: $('targetSizeRed'),
         targetCritRed: $('targetCritRed'),
+        targetFinalDmgRed: $('targetFinalDmgRed'),
         targetReduction: $('targetReduction'),
         
         targetReductionValue: $('targetReductionValue'),
         whiteDamage: $('whiteDamage'),
-        critDamage: $('critDamage'),
-        pvpNote: $('pvpNote')
+        critDamage: $('critDamage')
     };
 
     const num = (el) => {
@@ -36,15 +42,16 @@
         return Math.round(x).toLocaleString('ru-RU');
     };
 
-    // Таблица модификаторов оружия по размеру цели (в процентах)
+    // Таблица размеров оружия из вашего скриншота
     const weaponSizeTable = {
         none:            { Large: 50,  Medium: 50,  Small: 50  },
         dagger:          { Large: 50,  Medium: 75,  Small: 100 },
         katar:           { Large: 75,  Medium: 100, Small: 75  },
-        sword_1h:        { Large: 75,  Medium: 100, Small: 75  }, // Исправлено по скрину (одноручный меч: 75 / 100 / 75)
+        sword_1h:        { Large: 75,  Medium: 100, Small: 75  },
         sword_2h:        { Large: 100, Medium: 75,  Small: 75  },
         spear_2h:        { Large: 100, Medium: 75,  Small: 75  },
-        axe_1h:          { Large: 100, Medium: 75,  Small: 75  }, // На скрине одноручный топор 100/75/75
+        spear_1h:        { Large: 75,  Medium: 75,  Small: 100 },
+        axe_1h:          { Large: 100, Medium: 75,  Small: 75  },
         axe_2h:          { Large: 100, Medium: 75,  Small: 75  },
         mace:            { Large: 100, Medium: 100, Small: 75  },
         knuckle_light:   { Large: 75,  Medium: 75,  Small: 100 },
@@ -58,58 +65,68 @@
     };
 
     function calculate() {
+        // Значения персонажа
         const atk = num(els.atk);
-        const penetration = num(els.penetration);
-        const targetDef = num(els.targetDef);
+        const ppen = num(els.ppen);
         const finalPdmgBonus = num(els.finalPdmgBonus);
-        const critBonus = num(els.critBonus);
+        const elementalCounter = num(els.elementalCounter);
+        const elementEnhance = num(els.elementEnhance);
+        const attributeDmg = num(els.attributeDmg);
+        const passiveBonus = num(els.passiveBonus);
         const raceBonus = num(els.raceBonus);
         const sizeBonus = num(els.sizeBonus);
-        const elementBonus = num(els.elementBonus);
-        const passiveBonus = num(els.passiveBonus);
-        const targetReduction = num(els.targetReduction);
-        const targetCritRed = num(els.targetCritRed);
+        const critBonus = num(els.critBonus);
         
         const isPvp = els.pvpToggle.checked;
         const pvpDmgBonus = isPvp ? num(els.pvpDmgBonus) : 0;
 
+        // Значения цели
+        const targetDef = num(els.targetDef);
+        const targetFinalPdmgRed = num(els.targetFinalPdmgRed);
+        const targetElementRed = num(els.targetElementRed);
+        const targetRaceRed = num(els.targetRaceRed);
+        const targetSizeRed = num(els.targetSizeRed);
+        const targetCritRed = num(els.targetCritRed);
+        let targetFinalDmgRed = num(els.targetFinalDmgRed);
+        const targetReductionSlider = num(els.targetReduction);
+
+        // Складываем общее снижение урона из поля и ползунка
+        targetFinalDmgRed += targetReductionSlider;
+
         // UI обновления
         els.pvpField.classList.toggle('visible', isPvp);
-        els.pvpNote.style.display = isPvp ? 'block' : 'none';
-        els.targetReductionValue.textContent = targetReduction.toFixed(1);
+        els.targetReductionValue.textContent = targetReductionSlider.toFixed(1);
 
-        // 1. Множитель размера оружия
+        // 1. Множитель размера оружия (Weapon's Size Modifier)
         const weapon = els.weaponType.value;
         const size = els.targetSize.value;
-        const sizeModifier = weaponSizeTable[weapon][size] || 100; // в процентах
+        const weaponSizeModifier = weaponSizeTable[weapon][size] || 100;
 
-        // 2. Пробой vs Защита (по формуле Turn Guild с капом 150%)
-        let penDiff = penetration - targetDef;
+        // 2. Пробой vs Защита (с капом 150%)
+        let penDiff = ppen - targetDef;
         if (penDiff > 150) {
-            penDiff = penDiff * 2 - 150; // Излишек удваивается, минус 150%
+            penDiff = penDiff * 2 - 150;
         }
         const penFactor = (100 + penDiff) / 100;
 
-        // 3. Остальные бонусы
-        const finalPdmgFactor = (100 + finalPdmgBonus) / 100;
-        const raceFactor = (100 + raceBonus) / 100;
-        // Урон по размеру (%) - это Size Counter из оригинала
-        const sizeBonusFactor = (100 + sizeBonus) / 100;
-        const elementFactor = (100 + elementBonus) / 100;
+        // 3. Факторы (скобки из формулы)
+        const pDmgFactor = (100 + finalPdmgBonus - targetFinalPdmgRed) / 100;
+        const elementCounterFactor = (elementalCounter + elementEnhance) / 100;
+        const bonusElementFactor = (100 + attributeDmg - targetElementRed) / 100;
         const passiveFactor = (100 + passiveBonus) / 100;
-        const targetFactor = (100 - targetReduction) / 100;
+        const raceFactor = (100 + raceBonus - targetRaceRed) / 100;
+        const sizeFactor = (weaponSizeModifier + sizeBonus - targetSizeRed) / 100;
+        const finalDmgFactor = (100 - targetFinalDmgRed) / 100;
 
-        // Белый урон
-        // ATK * PenFactor * WeaponSize * PDMG * Race * SizeBonus * Element * Passive * TargetReduction
-        let white = atk * penFactor * (sizeModifier / 100) * finalPdmgFactor * raceFactor * sizeBonusFactor * elementFactor * passiveFactor * targetFactor;
+        // --- БЕЛЫЙ УРОН ---
+        let white = atk * penFactor * pDmgFactor * elementCounterFactor * bonusElementFactor * passiveFactor * raceFactor * sizeFactor * finalDmgFactor;
 
-        // Крит урон
-        // Крит игнорирует защиту (Penetration/Defense)!
-        // Вместо этого используется (CritBonus - TargetCritRed).
+        // --- КРИТ УРОН ---
+        // Важно: Крит игнорирует penFactor (P.DEF), но использует (Crit DMG Bonus - Target's Crit DMG Reduction)
         const critFactor = (critBonus - targetCritRed) / 100;
-        let crit = atk * critFactor * (sizeModifier / 100) * finalPdmgFactor * raceFactor * sizeBonusFactor * elementFactor * passiveFactor * targetFactor;
+        let crit = atk * critFactor * pDmgFactor * elementCounterFactor * bonusElementFactor * passiveFactor * raceFactor * sizeFactor * finalDmgFactor;
 
-        // PVP: используем формулу Turn Guild ((24 * base)^0.6 * pvpFactor)
+        // --- PVP ---
         if (isPvp) {
             const pvpFactor = (100 + pvpDmgBonus) / 100;
             white = Math.pow(24 * Math.max(white, 0), 0.6) * pvpFactor;
