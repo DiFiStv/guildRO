@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание активностей - SUPER местечко</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="time.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="home-btn">← На главную</a>
+            <div class="page-title">🕐 Расписание активностей</div>
+            <div></div>
+        </div>
+
+        <div class="time-header">
+            <h1>Время гильдейских активностей</h1>
+            <p class="subtitle">Выберите свой часовой пояс и режим времени</p>
+            
+            <div class="timezone-selector">
+                <div class="selector-row">
+                    <div class="selector-col">
+                        <label for="timezoneSelect">Ваш часовой пояс:</label>
+                        <select id="timezoneSelect"></select>
+                    </div>
+                    <div class="selector-col winter-checkbox-col">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="winterTimeCheckbox" checked>
+                            <span>Зимнее время (+1 час)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="timezone-info" id="timezoneInfo"></div>
+            </div>
+        </div>
+
+        <div class="schedule-container" id="scheduleContainer"></div>
+
+        <!-- Блоки с подробностями -->
+        <div class="info-sections">
+            <!-- KVM -->
+            <div class="info-section">
+                <button class="info-toggle" id="kvmToggle">❓ Подробнее про KVM</button>
+                <div class="info-details" id="kvmDetails">
+                    <h3>KVM (Командный бой)</h3>
+                    <p><strong>Время:</strong> Вторник, четверг, воскресенье в 20:00–21:00 по игровому времени.</p>
+                    <p><strong>Обязательное участие для всех 40+.</strong></p>
+                    <p><strong>Алгоритм проведения:</strong> Собираете самостоятельно пати в 5 игроков и проводите 3 боя. Обычно лидеры гильдии собирают пати в начале KVM. Если вы задерживаетесь на 20 минут и более, необходимо собрать пати 2–3 человека, и вам помогут провести 3 боя.</p>
+                    <p><strong>Требования к прокачке:</strong> Очистка 6+, Улучшения максимальные, Чары 12 круг урон/снижение_урона средние, полулюди или Гефеновские PVP чары. Уверенное владение персонажем.</p>
+                    <p><strong>Внимание:</strong> Вы должны быть готовы к тому, что вас будут шотать с одного удара донатные противники. Все слабые давно покинули игру, остались только самые упертые или самые донатные.</p>
+                </div>
+            </div>
+
+            <!-- Иллюзия Испытания -->
+            <div class="info-section">
+                <button class="info-toggle" id="illusionToggle">❓ Подробнее про Иллюзию Испытания</button>
+                <div class="info-details" id="illusionDetails">
+                    <h3>Иллюзия Испытания (Бафомет)</h3>
+                    <p>Лидеры гильдии помогают пройти все этапы. В процессе прохождения все по очереди ставят максимальные ставки.</p>
+                    <p><strong>Время:</strong> В течение всего дня (среда), ловите лидеров гильдии.</p>
+                    <p><strong>Правила распределения купонов:</strong></p>
+                    <ul>
+                        <li>Если 1 предмет: 10 купонов.</li>
+                        <li>Если 2 предмета: 6 и 6 купонов.</li>
+                        <li>Если 3 предмета: 6 и 6 купонов, при необходимости тому, кому нужен сундук со свитком (синий 40 купонов), добавляет 28 купонов.</li>
+                    </ul>
+                    <p><em>Примечание: сундук всё равно может упасть кому-то другому случайно.</em></p>
+                </div>
+            </div>
+
+            <!-- GVG -->
+            <div class="info-section">
+                <button class="info-toggle" id="gvgToggle">❓ Подробнее про GVG</button>
+                <div class="info-details" id="gvgDetails">
+                    <h3>GVG (Гильдейская война)</h3>
+                    <p><strong>Время:</strong> Суббота, 20:30–21:15 по игровому времени.</p>
+                    <p><strong>Участие:</strong> По желанию. Самостоятельно набираете 600+ очков.</p>
+                    <p><strong>Идея проста:</strong> пробираетесь к империуму и начинаете бить его. За 1 атаку по империуму дают 2 очка до 750 очков.</p>
+                    
+                    <h4>Таблица наград за инциденты</h4>
+                    <table class="gvg-table">
+                        <thead>
+                            <tr>
+                                <th>Тип инцидента</th>
+                                <th>Заслуги в награду</th>
+                                <th>Лимит события</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Убить игроков.</td><td>15</td><td>540</td></tr>
+                            <tr><td>Помощь в убийстве</td><td>2</td><td>210</td></tr>
+                            <tr><td>Воскресить дружественных игроков.</td><td>10</td><td>150</td></tr>
+                            <tr><td>Каждые 200 000 очков лечения</td><td>5</td><td>150</td></tr>
+                            <tr><td>Каждые 350k получе. ближ. УРН</td><td>3</td><td>150</td></tr>
+                            <tr><td>Оккупируйте Алтарь Тира</td><td>10</td><td>50</td></tr>
+                            <tr><td>Нанесите 1 урон Империуму</td><td>2</td><td>750</td></tr>
+                            <tr><td>Излечи Империум на 1</td><td>1</td><td>600</td></tr>
+                            <tr><td>Разрушить Империум.</td><td>500</td><td>1000</td></tr>
+                            <tr><td>Время битвы</td><td>16/мин.</td><td>400</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer class="hero-footer">
+            <div class="footer-text">
+                <p>Расписание может меняться. Следите за анонсами в гильдейских чатах.</p>
+            </div>
+        </footer>
+    </div>
+    <script src="time.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+/* Сетка калькулятора */
+.dmg-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+    .dmg-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dmg-panel {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 215, 0, 0.15);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.panel-title {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: #ffd700;
+    font-size: 1.15em;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    padding-bottom: 10px;
+}
+
+.dmg-field {
+    margin-bottom: 12px;
+}
+
+.dmg-field label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #bbb;
+    font-weight: bold;
+}
+
+/* Общие стили для input и select */
+.dmg-field input[type="number"],
+.dmg-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    background: #2a2a3a;
+    color: #fff;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.dmg-field input[type="number"]:focus,
+.dmg-field select:focus {
+    outline: none;
+    border-color: #ffd700;
+}
+
+/* Ползунок */
+.dmg-field input[type="range"] {
+    width: 100%;
+    padding: 0;
+    accent-color: #ffd700;
+    cursor: pointer;
+}
+
+.dmg-checkbox {
+    margin: 16px 0;
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.15);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #ffd700;
+    cursor: pointer;
+    margin: 0;
+}
+
+/* PVP-поле скрыто по умолчанию */
+.pvp-only {
+    display: none;
+}
+.pvp-only.visible {
+    display: block;
+}
+
+/* Блок результатов */
+.dmg-results {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dmg-result-card {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dmg-result-label {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.dmg-result-value {
+    font-size: 2em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    transition: all 0.2s;
+}
+
+.dmg-result-value.white {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+}
+
+.dmg-result-value.crit {
+    color: #ffb347;
+    text-shadow: 0 0 12px rgba(255, 179, 71, 0.35);
+}
+
+.dmg-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #888;
+    text-align: center;
+    font-style: italic;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}

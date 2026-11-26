@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор урона - SUPER местечко</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dmg.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="index.html" class="home-btn">← На главную</a>
+            <div class="page-title">⚔️ Калькулятор урона</div>
+            <div></div>
+        </div>
+
+        <h1>Калькулятор урона</h1>
+        <p class="subtitle">Введите свои характеристики и настройте параметры цели</p>
+
+        <div class="dmg-layout">
+            <!-- ЛЕВАЯ КОЛОНКА: Персонаж -->
+            <div class="dmg-panel">
+                <h2 class="panel-title">Ваш персонаж</h2>
+
+                <div class="dmg-field">
+                    <label for="weaponType">Тип оружия</label>
+                    <select id="weaponType">
+                        <option value="none">Без оружия</option>
+                        <option value="dagger">Кинжал</option>
+                        <option value="katar">Катар</option>
+                        <option value="sword_1h">Одноручный меч</option>
+                        <option value="sword_2h">Двуручный меч</option>
+                        <option value="spear_2h">Двуручное копьё</option>
+                        <option value="axe_1h">Одноручный топор</option>
+                        <option value="axe_2h">Двуручный топор</option>
+                        <option value="mace">Булава</option>
+                        <option value="knuckle_light">Лёгкий кастет</option>
+                        <option value="knuckle_heavy">Тяжёлый кастет</option>
+                        <option value="book">Книга</option>
+                        <option value="staff_1h">Одноручный жезл</option>
+                        <option value="staff_2h">Двуручный жезл</option>
+                        <option value="bow">Лук</option>
+                        <option value="instrument">Музыкальный инструмент</option>
+                        <option value="whip">Кнут</option>
+                    </select>
+                </div>
+
+                <div class="dmg-field">
+                    <label for="atk">Ф.АТК (Atk)</label>
+                    <input id="atk" type="number" min="0" step="1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="penetration">Ф.Пробой (%)</label>
+                    <input id="penetration" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="finalPdmgBonus">Финальный бонус физ. урона (%)</label>
+                    <input id="finalPdmgBonus" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="critBonus">Урон крита (%)</label>
+                    <input id="critBonus" type="number" step="0.1" value="200">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="raceBonus">Урон по расе (%)</label>
+                    <input id="raceBonus" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="sizeBonus">Урон по размеру (%)</label>
+                    <input id="sizeBonus" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="elementBonus">Бонус урона по элементу (%)</label>
+                    <input id="elementBonus" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="passiveBonus">Пассивные навыки (%)</label>
+                    <input id="passiveBonus" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-checkbox">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="pvpToggle">
+                        <span>PVP-режим</span>
+                    </label>
+                </div>
+
+                <div class="dmg-field pvp-only" id="pvpField">
+                    <label for="pvpDmgBonus">Бонус фин. урона в PVP (%)</label>
+                    <input id="pvpDmgBonus" type="number" step="0.1" value="0">
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: Цель и результат -->
+            <div class="dmg-panel">
+                <h2 class="panel-title">Ваша цель</h2>
+
+                <div class="dmg-field">
+                    <label for="targetSize">Размер моба</label>
+                    <select id="targetSize">
+                        <option value="Small">Маленький (Small)</option>
+                        <option value="Medium" selected>Средний (Medium)</option>
+                        <option value="Large">Большой (Large)</option>
+                    </select>
+                </div>
+
+                <div class="dmg-field">
+                    <label for="targetDef">Ф.Защита цели (%)</label>
+                    <input id="targetDef" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="targetCritRed">Снижение критического урона цели (%)</label>
+                    <input id="targetCritRed" type="number" step="0.1" value="0">
+                </div>
+
+                <div class="dmg-field">
+                    <label for="targetReduction">
+                        Общее снижение урона: <span id="targetReductionValue">0.0</span>%
+                    </label>
+                    <input id="targetReduction" type="range" min="0" max="100" step="0.2" value="0">
+                </div>
+
+                <div class="dmg-results">
+                    <div class="dmg-result-card">
+                        <div class="dmg-result-label">Белый урон</div>
+                        <div class="dmg-result-value white" id="whiteDamage">0</div>
+                    </div>
+                    <div class="dmg-result-card">
+                        <div class="dmg-result-label">Крит урон</div>
+                        <div class="dmg-result-value crit" id="critDamage">0</div>
+                    </div>
+                </div>
+
+                <div class="dmg-note" id="pvpNote" style="display:none;">
+                    Учитывается PVP-модификатор урона.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="dmg.js"></script>
+</body>
+</html>
