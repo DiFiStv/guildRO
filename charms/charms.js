@@ -158,6 +158,7 @@
             
             const item = inventorySlots[i];
             
+            // Если в слоте есть предмет И его количество больше 0
             if (item && item.qty > 0) {
                 const res = resources.find(r => r.id === item.resId);
                 if (res) {
@@ -172,9 +173,9 @@
                     
                     slot.addEventListener('click', () => selectResource(res.id));
                 }
-            } else if (item && item.qty === 0) {
-                slot.innerHTML = `<span style="color:#333;font-size:24px;">${resources.find(r=>r.id===item.resId)?.icon || ''}</span>`;
             } else {
+                // Если предмет кончился (qty === 0) или слот изначально пуст (null)
+                // Просто рисуем пустую ячейку с прочерком
                 slot.innerHTML = `<span style="color:#444;font-size:12px;">—</span>`;
             }
             
