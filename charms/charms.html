@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор зачарований - SUPER местечко</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="charms.css">
+</head>
+<body>
+    <div class="container">
+        <div class="nav-bar">
+            <a href="../index.html" class="home-btn">← На главную</a>
+            <div class="page-title">✨ Зачарование</div>
+            <div></div>
+        </div>
+
+        <h1>Зачаруй SUPER хрюшку 🐷</h1>
+        <p class="subtitle">Собери ресурсы и прокачай милаху до максимума!</p>
+
+        <!-- ВЕРХНИЙ БЛОК: Свинка + Прогресс + Статистика -->
+        <div class="charm-top-layout">
+            <!-- Левая часть: Свинка и прогресс -->
+            <div class="charm-left">
+                <div class="charm-avatar" id="charmAvatar">🐷</div>
+                
+                <div class="charm-progress-area">
+                    <div class="charm-level-display">
+                        <span class="level-label">Уровень:</span>
+                        <span class="level-value" id="currentLevelDisplay">1</span>
+                    </div>
+                    
+                    <div class="charm-xp-bar">
+                        <div class="charm-xp-fill" id="xpFill"></div>
+                        <div class="charm-xp-text" id="xpText">0 / 10 XP</div>
+                    </div>
+                    
+                    <div class="charm-controls">
+                        <div class="level-select-wrap">
+                            <select id="levelSelect"></select>
+                        </div>
+                        <button class="btn-reset" id="resetBtn" title="Сбросить опыт">🔄</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая часть: Статистика -->
+            <div class="charm-right">
+                <div class="stats-compact">
+                    <div class="stat-card small">
+                        <div class="stat-label">Потрачено кристаллов</div>
+                        <div class="stat-value" id="totalCrystals">0</div>
+                    </div>
+                    <div class="stat-card small">
+                        <div class="stat-label">Всего попыток</div>
+                        <div class="stat-value" id="totalAttempts">0</div>
+                    </div>
+                </div>
+                <div class="resources-used compact" id="resourcesUsed">
+                    <!-- Детализация по ресурсам -->
+                </div>
+            </div>
+        </div>
+
+        <!-- БЛОК ЗАЧАРОВАНИЯ: слот + кнопка -->
+        <div class="charm-action-area">
+            <div class="action-row">
+                <div class="slot-preview" id="slotPreview">
+                    <div class="slot-empty">Выберите чарку в инвентаре</div>
+                </div>
+                <button class="btn-enchant" id="enchantBtn" disabled>Зачаровать</button>
+            </div>
+            <div class="slot-controls" id="slotControls" style="display:none;">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="overrideCheckbox">
+                    <span>Изменить количество используемых ресурсов</span>
+                </label>
+                <div class="override-field" id="overrideField" style="display:none;">
+                    <label for="overrideQty">Используется:</label>
+                    <input type="number" id="overrideQty" min="1" step="1" value="30">
+                </div>
+            </div>
+        </div>
+
+        <!-- ИНВЕНТАРЬ (Сетка 4x3) -->
+        <div class="charm-inventory-section">
+            <h2 class="section-title">🎒 Инвентарь</h2>
+            <div class="inventory-grid-4x3" id="inventoryGrid">
+                <!-- Заполняется через JS -->
+            </div>
+        </div>
+
+        <!-- НАСТРОЙКИ РЕСУРСОВ (Таблица) -->
+        <div class="charm-settings-section">
+            <h2 class="section-title">⚙️ Настройки ресурсов</h2>
+            <div class="settings-table">
+                <div class="settings-header">
+                    <div>Ресурс</div>
+                    <div>Кол-во</div>
+                    <div>Цена</div>
+                    <div></div> <!-- Пустая ячейка для кнопки -->
+                </div>
+                <div id="settingsRows">
+                    <!-- Заполняется через JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="charms.js"></script>
+</body>
+</html>

@@ -1,0 +1,553 @@
+/* === Верхний блок (Свинка + Статистика) === */
+.charm-top-layout {
+    display: flex;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.charm-left {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.charm-right {
+    flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+}
+
+@keyframes popAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.charm-progress-area {
+    width: 100%;
+    max-width: 350px;
+}
+
+.charm-level-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.level-label {
+    color: #aaa;
+}
+
+.level-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffd700;
+}
+
+.charm-xp-bar {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    background: #1a1a2e;
+    border: 2px solid #444;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.charm-xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700, #ffb347);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 10px 0 0 10px;
+}
+
+.charm-xp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 1px 3px #000;
+    white-space: nowrap;
+}
+
+.charm-controls {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.level-select-wrap {
+    flex: 1;
+}
+
+.level-select-wrap select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    background: #2a2a3a;
+    color: #fff;
+    font-size: 14px;
+}
+
+.btn-reset {
+    background: rgba(255, 68, 68, 0.2);
+    border: 1px solid #ff4444;
+    color: #ff4444;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-reset:hover {
+    background: rgba(255, 68, 68, 0.4);
+}
+
+/* Статистика */
+.stats-compact {
+    display: flex;
+    gap: 10px;
+}
+
+.stat-card.small {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 0, 0.15);
+}
+
+.stat-label {
+    font-size: 10px;
+    color: #aaa;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #4caf50;
+    font-variant-numeric: tabular-nums;
+}
+
+.resources-used.compact {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 12px;
+    max-height: 80px;
+    overflow-y: auto;
+}
+
+.res-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.res-row:last-child {
+    border-bottom: none;
+}
+
+.res-name {
+    color: #ccc;
+}
+
+.res-amount {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* === Блок зачарования === */
+.charm-action-area {
+    background: rgba(255, 215, 0, 0.05);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.action-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.slot-preview {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    border: 2px dashed #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.slot-preview.filled {
+    border-color: #ffd700;
+    border-style: solid;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.slot-empty {
+    font-size: 10px;
+    color: #666;
+    text-align: center;
+    padding: 5px;
+}
+
+.slot-icon {
+    font-size: 40px;
+}
+
+.slot-qty {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffd700;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 1px 5px;
+    border-radius: 6px;
+}
+
+.btn-enchant {
+    background: linear-gradient(135deg, #ffd700, #ff9800);
+    color: #1a1a2e;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+    flex: 0 1 auto;
+}
+
+.btn-enchant:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+}
+
+.btn-enchant:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn-enchant:disabled {
+    background: #555;
+    color: #999;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.slot-controls {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.checkbox-label input[type="checkbox"] {
+    accent-color: #ffd700;
+    width: 16px;
+    height: 16px;
+}
+
+.override-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 15px;
+    border-radius: 10px;
+}
+
+.override-field label {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.override-field input {
+    width: 80px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #2a2a3a;
+    color: #fff;
+    font-size: 14px;
+}
+
+/* === Инвентарь 4x3 === */
+.charm-inventory-section {
+    margin-bottom: 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: #ffd700;
+    font-size: 1.2em;
+    margin: 20px 0 15px;
+    letter-spacing: 1px;
+}
+
+.inventory-grid-4x3 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Слот для зачарования (превью) */
+.slot-preview .slot-img-big {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+/* Внутри слота инвентаря */
+
+.inv-slot {
+    /* ... твои старые стили для слота ... */
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid #333;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: default;
+    transition: all 0.2s;
+    overflow: hidden;
+    padding: 5px; /* Добавил отступ для картинки */
+}
+
+.inv-slot.filled {
+    border-color: #555;
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.inv-slot.filled:hover {
+    border-color: #ffd700;
+    transform: scale(1.03);
+}
+
+.inv-slot.filled.selected {
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.inv-slot .slot-icon-img {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.inv-slot .slot-count {
+    position: absolute;
+    bottom: 4px;
+    right: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000, -1px -1px 2px #000;
+}
+
+.inv-slot .slot-img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    pointer-events: none; /* Чтобы клик проходил по слоту */
+}
+
+.inv-slot .slot-name {
+    font-size: 10px;
+    color: #aaa;
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    background: rgba(0,0,0,0.5);
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+
+/* === Настройки ресурсов === */
+.charm-settings-section {
+    margin-bottom: 30px;
+}
+
+.settings-table {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.settings-header, .settings-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 8px;
+}
+
+.settings-header {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    border-bottom: 1px solid #444;
+    margin-bottom: 4px;
+}
+
+.settings-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.settings-row:last-child {
+    border-bottom: none;
+}
+
+.settings-row .res-name {
+    font-size: 13px;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.settings-row input {
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #2a2a3a;
+    color: #fff;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.settings-row input:focus {
+    outline: none;
+    border-color: #ffd700;
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+    .charm-top-layout {
+        flex-direction: column;
+    }
+    .charm-avatar {
+        font-size: 80px;
+    }
+    .inventory-grid-4x3 {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+    }
+    .settings-header, .settings-row {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        font-size: 10px;
+    }
+    .btn-enchant {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+}
+
+/* Обновленные настройки */
+.settings-header, .settings-row {
+    grid-template-columns: 2fr 1fr 1fr 0.8fr; /* 4 колонки */
+    gap: 8px;
+    align-items: center;
+    padding: 6px 8px;
+}
+
+.settings-row .btn-add {
+    background: #4caf50;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.settings-row .btn-add:hover {
+    background: #45a049;
+    transform: translateY(-1px);
+}
+
+.settings-row .btn-add:active {
+    transform: scale(0.95);
+}
+
+/* Аватар (поддержка картинок) */
+.charm-avatar {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+    user-select: none;
+    filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+}
+
+.charm-avatar img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.charm-avatar.pop {
+    animation: popAnim 0.4s ease;
+}
